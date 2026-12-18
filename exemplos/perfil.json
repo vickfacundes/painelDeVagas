@@ -1,0 +1,96 @@
+{
+  "_sobre": "Perfil FICTÍCIO de exemplo. Rode `npm run setup` para copiá-lo para data/perfil.json (fora do git) e troque tudo pelos seus dados reais, tirados do seu currículo. O app relê o arquivo a cada análise.",
+  "nome": "Ana Exemplo",
+  "email": "ana@example.com",
+  "linkedin": "https://www.linkedin.com/in/ana-exemplo/",
+  "portfolio": "https://example.com/",
+  "objetivo": [
+    "Product Designer",
+    "UX/UI Designer"
+  ],
+  "resumo": "Product Designer com 5 anos de experiência em produtos digitais B2B e B2C, web e mobile. Conduzo discovery, pesquisa com usuários e testes de usabilidade, e mantenho design systems documentados para o time de engenharia.",
+  "experiencias": [
+    {
+      "empresa": "Empresa Alfa",
+      "cargo": "Product Designer Sênior",
+      "area": "Fintech, pagamentos, web",
+      "inicio": "2023-03",
+      "fim": "2026-10",
+      "atividades": [
+        "Mantive o design system (componentes, tokens e documentação) seguindo WCAG.",
+        "Conduzi entrevistas e testes de usabilidade com Maze para validar hipóteses."
+      ],
+      "projetos": [
+        "Redesenhei o fluxo de pagamento de faturas, reduzindo chamados de suporte relacionados.",
+        "Desenhei a jornada de Pix dentro da plataforma."
+      ]
+    },
+    {
+      "empresa": "Empresa Beta",
+      "cargo": "Product Designer Pleno",
+      "area": "Healthtech, app mobile",
+      "inicio": "2021-06",
+      "fim": "2023-02",
+      "atividades": [
+        "Prototipei fluxos em alta fidelidade no Figma e fiz o handoff para o time de desenvolvimento."
+      ],
+      "projetos": [
+        "Redesign do app usado por profissionais de saúde em campo."
+      ]
+    }
+  ],
+  "formacao": [
+    {
+      "curso": "Design Gráfico",
+      "instituicao": "Universidade Exemplo",
+      "conclusao": "2021"
+    }
+  ],
+  "complementar": [
+    "Curso de UX Design"
+  ],
+  "idiomas": [
+    {
+      "idioma": "Português",
+      "nivel": "Nativo"
+    },
+    {
+      "idioma": "Inglês",
+      "nivel": "Avançado (C1)"
+    }
+  ],
+  "competencias": [
+    "Figma",
+    "Design System",
+    "Prototipação",
+    "Pesquisa com usuários",
+    "Testes de usabilidade",
+    "Acessibilidade",
+    "Maze",
+    "Handoff"
+  ],
+  "mentoria": "",
+  "dominios": [
+    "Fintech",
+    "Healthtech",
+    "B2B SaaS"
+  ],
+  "nao_confirmado": [
+    "Hotjar",
+    "Mixpanel"
+  ],
+  "respostas_formulario": {
+    "pretensao_clt_brl": "R$ 0.000",
+    "pretensao_usd": "US$ 0,000/mês",
+    "inicio": "Imediato",
+    "contrato": "CLT ou PJ",
+    "localizacao": "Cidade, UF, Brasil"
+  },
+  "mensagem_modelo": {
+    "apresentacao_pt": "Sou Product Designer com 5 anos em produtos web e mobile, de ponta a ponta, da pesquisa à entrega",
+    "apresentacao_en": "I'm a Product Designer with 5 years in web and mobile products, working end to end from research to delivery",
+    "resultado_pt": "",
+    "resultado_en": "",
+    "agradecimento_pt": "Obrigada!"
+  }
+}

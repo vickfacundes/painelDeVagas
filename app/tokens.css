@@ -1,0 +1,74 @@
+/*
+ * Tokens visuais — a única fonte de cor, tipo, raio e espaço.
+ * Direção: ferramenta pessoal, calma e densa. Neutros frios, um acento (verde-petróleo)
+ * para ação e foco; cores semânticas só onde há significado (score, prazo, erro).
+ */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e7eaef;
+  --border: #e2e5ea;
+  --border-strong: #cfd4dc;
+
+  --text: #14171c;
+  --text-2: #4a5160;
+  --text-3: #858c9a;
+
+  --accent: #0e6b5a;
+  --accent-hover: #0b5749;
+  --accent-soft: #e2f2ed;
+  --accent-text: #0b5a4b;
+  --on-accent: #ffffff;
+
+  --positive: #1d7447;
+  --positive-soft: #e4f3ea;
+  --warning: #9a5806;
+  --warning-soft: #fbf0dd;
+  --negative: #b0352a;
+  --negative-soft: #fbe7e4;
+  --info: #2a5ca3;
+  --info-soft: #e7eefa;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgb(20 23 28 / 0.04), 0 2px 8px rgb(20 23 28 / 0.04);
+  --shadow-lg: 0 8px 40px rgb(20 23 28 / 0.18);
+  --dur: 140ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --surface: #16191d;
+    --surface-2: #1c2025;
+    --surface-3: #252a31;
+    --border: #262b32;
+    --border-strong: #353b44;
+    --text: #eef0f3;
+    --text-2: #b3b9c4;
+    --text-3: #7d8594;
+    --accent: #3fb39a;
+    --accent-hover: #5cc3ac;
+    --accent-soft: #14302a;
+    --accent-text: #6fd0b9;
+    --on-accent: #06221c;
+    --positive: #4cc184;
+    --positive-soft: #12291d;
+    --warning: #e1a446;
+    --warning-soft: #2e2312;
+    --negative: #ec7b6f;
+    --negative-soft: #321a17;
+    --info: #79a6ec;
+    --info-soft: #172235;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 8px 40px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+.DS_Store
+
+# Seus dados pessoais: banco, perfil, currículos e backups. Nunca vão para o git.
+data/

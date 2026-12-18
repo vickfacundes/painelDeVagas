@@ -1,0 +1,120 @@
+diff --git a/src/linkedin_mcp_server/adapters/driven/patchright_browser.py b/src/linkedin_mcp_server/adapters/driven/patchright_browser.py
+index bddb1a1..9553ac6 100644
+--- a/src/linkedin_mcp_server/adapters/driven/patchright_browser.py
++++ b/src/linkedin_mcp_server/adapters/driven/patchright_browser.py
+@@ -267,6 +267,14 @@ class PatchrightBrowserAdapter(BrowserPort):
+                             ids.add(cleaned);
+                         }
+                     }
++                    // New layout (/jobs/search-results/)
++                    for (const el of document.querySelectorAll(
++                        '[componentkey^="job-card-component-ref-"]'
++                    )) {
++                        const m = (el.getAttribute('componentkey') || '')
++                            .match(/^job-card-component-ref-(\\d+)$/);
++                        if (m) ids.add(m[1]);
++                    }
+                     return [...ids];
+                 }
+             """)
+diff --git a/src/linkedin_mcp_server/domain/parsers/job.py b/src/linkedin_mcp_server/domain/parsers/job.py
+index 9efa3c3..d82c7d8 100644
+--- a/src/linkedin_mcp_server/domain/parsers/job.py
++++ b/src/linkedin_mcp_server/domain/parsers/job.py
+@@ -174,6 +174,41 @@ def parse_job_posting(html: str, *, include_raw: bool = False) -> JobPostingDeta
+                         description = text(text_box) if text_box else text(desc_p)
+                 break
+ 
++    # ── Fallbacks for the current layout (hashed classes changed) ─────
++    _ago = re.compile(r"\b(ago|Reposted|hour|day|week|month)s?\b", re.IGNORECASE)
++    _appl = re.compile(r"(clicked|appli)", re.IGNORECASE)
++    if not location or not posted_time:
++        for mp in s.find_all("p"):
++            full = text(mp) or ""
++            if "·" not in full or len(full) > 200 or not _ago.search(full):
++                continue
++            parts = [x.strip() for x in full.split("·") if x.strip()]
++            for i, part in enumerate(parts):
++                if _ago.search(part):
++                    posted_time = posted_time or re.sub(r"\s+", " ", part)
++                elif _appl.search(part):
++                    applicant_info = applicant_info or part
++                elif i == 0:
++                    location = location or part
++            break
++
++    if not work_type:
++        known = ("Remote", "Hybrid", "On-site", "Full-time", "Part-time", "Contract",
++                 "Temporary", "Internship", "Volunteer")
++        for el in s.find_all(["span", "a", "button", "div", "li"]):
++            t = text(el)
++            if t in known and t not in work_type:
++                work_type.append(t)
++
++    about_h2 = next((h for h in s.find_all("h2") if text(h) == "About the job"), None)
++    if about_h2 is not None:
++        box = about_h2.find_next(attrs={"data-testid": "expandable-text-box"})
++        if box is not None:
++            full_desc = box.get_text(separator="\n", strip=True)
++            full_desc = re.sub(r"\s*…\s*more\s*$", "", full_desc)
++            if full_desc and len(full_desc) > len(description or ""):
++                description = full_desc
++
+     return JobPostingDetail(
+         title=title,
+         company=company,
+diff --git a/src/linkedin_mcp_server/domain/parsers/search.py b/src/linkedin_mcp_server/domain/parsers/search.py
+index 50cabcf..5f8c05d 100644
+--- a/src/linkedin_mcp_server/domain/parsers/search.py
++++ b/src/linkedin_mcp_server/domain/parsers/search.py
+@@ -248,8 +248,50 @@ def parse_search_results_jobs(html: str, *, include_raw: bool = False) -> JobSea
+             )
+         )
+ 
++    if not cards:
++        results.extend(_parse_job_cards_v2(s))
++
+     return JobSearchResults(
+         total_results=total_results,
+         jobs=results,
+         raw=html if include_raw else None,
+     )
++
++
++_CARD_V2_RE = re.compile(r"^job-card-component-ref-(\d+)$")
++
++
++def _parse_job_cards_v2(s) -> list[JobSearchResultEntry]:
++    """New jobs layout (/jobs/search-results/): cards are div[role=button] with
++    componentkey="job-card-component-ref-<id>". Text order: title (screen-reader
++    variant), title, company, location, then insight/footer lines."""
++    out: list[JobSearchResultEntry] = []
++    seen: set[str] = set()
++    for card in s.find_all("div", attrs={"role": "button", "componentkey": _CARD_V2_RE}):
++        m = _CARD_V2_RE.match(card.get("componentkey", ""))
++        if not m or m.group(1) in seen:
++            continue
++        job_id = m.group(1)
++        seen.add(job_id)
++        lines: list[str] = []
++        for t in card.stripped_strings:
++            t = re.sub(r"\s+", " ", t).strip()
++            if not t or t == "·":
++                continue
++            if t.startswith("Selected, ") or t.endswith("(Verified job)"):
++                continue
++            if lines and lines[-1] == t:
++                continue
++            lines.append(t)
++        out.append(
++            JobSearchResultEntry(
++                title=lines[0] if len(lines) > 0 else None,
++                company=lines[1] if len(lines) > 1 else None,
++                location=lines[2] if len(lines) > 2 else None,
++                job_id=job_id,
++                job_url=f"https://www.linkedin.com/jobs/view/{job_id}/",
++                insight=lines[3] if len(lines) > 3 else None,
++                metadata=" · ".join(lines[4:]) or None,
++            )
++        )
++    return out
