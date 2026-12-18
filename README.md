@@ -148,6 +148,7 @@ Isto é opcional, para quem quer gerar vários currículos ATS de uma vez.
 ```bash
 cd scripts/curriculos
 uv run --with pypdf --with patchright python -I gerar.py ~/Desktop/curriculos
+uv run --with pypdf --with patchright python -I gerar.py ~/Desktop/curriculos --id <id-da-vaga>   # só um
 ```
 
 Para o telefone, preencha `HEAD["telefone"]` ou aponte `HEAD["cv_original"]` para o PDF do seu currículo: o número é lido dele na hora e não fica salvo. Sem `data/curriculos/`, o script usa o exemplo fictício.

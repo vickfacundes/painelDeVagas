@@ -1,6 +1,7 @@
 """Gera currículos ATS (HTML -> PDF) por vaga, só com fatos do seu perfil.
 
-Uso: uv run --with pypdf --with patchright python -I gerar.py <saida_dir>
+Uso: uv run --with pypdf --with patchright python -I gerar.py <saida_dir> [--id ID ...]
+   --id  gera só as vagas com esse id (ou cujo nome de arquivo contém o texto); pode repetir.
 
 Seus dados ficam fora do git, em data/curriculos/ (ou na pasta de CURRICULOS_DIR):
   base.py   textos-base do currículo (cabeçalho, experiências, competências, formação, idiomas)
@@ -109,11 +110,19 @@ async def pdfs(itens: list[tuple[str, str]]):
 
 
 def main():
-    saida = sys.argv[1]
+    args = sys.argv[1:]
+    ids = [args[i + 1] for i, a in enumerate(args) if a == "--id" and i + 1 < len(args)]
+    resto = [a for i, a in enumerate(args) if a != "--id" and (i == 0 or args[i - 1] != "--id")]
+    if not resto:
+        sys.exit("Uso: gerar.py <saida_dir> [--id ID ...]")
+    saida = resto[0]
+    vagas = [v for v in VAGAS if not ids or any(i == v["id"] or i.lower() in v["arquivo"].lower() for i in ids)]
+    if not vagas:
+        sys.exit(f"Nenhuma vaga com id {ids} em vagas.py")
     os.makedirs(saida, exist_ok=True)
     tel = telefone()
     itens = []
-    for v in VAGAS:
+    for v in vagas:
         h = os.path.join(saida, v["arquivo"] + ".html")
         with open(h, "w") as f:
             f.write(render(v, tel))
